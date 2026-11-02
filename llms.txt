@@ -12,7 +12,7 @@ Contacto: WhatsApp +54 9 11 6643-9309 - zyntraconsultoraia@gmail.com
 
 Captar mas clientes: chatbots de WhatsApp, agentes de IA multi rubro, CRM de
 WhatsApp a medida, turnos y reservas online, embudos y seguimiento comercial
-automatizado, resenas y reputacion en Google Maps (incluye tarjeta NFC para dejar
+automatizado (con Brote CRM), resenas y reputacion en Google Maps (incluye tarjeta NFC para dejar
 la resena de un toque).
 
 Ordenar la operacion: software de gestion a medida, automatizacion de procesos,
@@ -39,9 +39,14 @@ el mismo numero), n8n para la orquestacion, Supabase y PostgreSQL con seguridad 
 fila, Google Calendar para la agenda y avisos por Telegram y bandeja web. La misma base
 se adapta a cualquier rubro; las cuentas quedan a nombre del negocio.
 
-CRM de WhatsApp a medida: bandeja compartida para todo el equipo sobre el mismo numero,
-embudos de venta por etapas, campanas con plantillas aprobadas por Meta, atribucion de
-fuentes y anuncios, agentes de IA con supervision e instalacion como app en el celular.
+Brote CRM: CRM de WhatsApp con agentes de IA, creado por Zyntra junto con la agencia
+Imactions (https://imactions.agency/). En produccion y en uso por empresas clientes.
+WhatsApp, Instagram y Messenger en una bandeja compartida por todo el equipo, embudos
+de venta por etapas, campanas con plantillas aprobadas por Meta, atribucion de anuncios
+y API de Conversiones de Meta, agentes de IA con cinco modos (de sugerencias a
+autonomo) y supervision, correo, calendario y tareas. Stack: React 19, Vite, Tailwind 4,
+Node.js, Express 5, SQLite, Claude de Anthropic, WhatsApp Cloud API; se instala como app
+(PWA). Roles y permisos, verificacion en dos pasos y registro de actividad.
 
 ## Rubros que atendemos
 

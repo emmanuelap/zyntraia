@@ -7,10 +7,13 @@ Todo lo que dice sale de los agentes que ya estan armados (el de estetica y el
 de la muebleria) y del CRM. Sin nombres de clientes ni de socios, sin precios
 y sin cifras: las unicas publicables estan en AGENT_MEMORY.md.
 
-El CRM se presenta como servicio, sin nombre de producto y sin capturas,
-hasta que tenga nombre definitivo (es una sociedad). Solo se nombran funciones
-que ya estan hechas; la conexion con Google Ads queda afuera hasta que este
-andando con una cuenta real.
+El CRM es Brote CRM, creado junto con Imactions (con enlace a
+https://imactions.agency/). El dueno confirmo el 2/11/2026 que esta en
+produccion con clientes: se dice asi, SIN cantidad de clientes, porque no hay
+una cifra confirmada. Las capturas van en el portfolio de la home, con datos
+de ejemplo. Solo se nombran funciones que estan en el codigo (E:\\CRM); la
+conexion con Google Ads queda afuera hasta que este andando con una cuenta
+real.
 
 No copiar frases de chatbot_whatsapp.py: Google deja afuera una de las dos
 paginas si se parecen (ya paso con el caso del chatbot).
@@ -22,9 +25,9 @@ PAGINA = {
     'icono': 'hub',
     'ojito': 'abierto',
 
-    'titulo': 'Agentes de IA multi rubro para WhatsApp y CRM a medida | Zyntra',
-    'descripcion': ('Agentes de IA para WhatsApp que atienden, filtran, agendan y venden. Ficha técnica '
-                    'completa: Claude, n8n, Supabase y la API oficial de Meta. Y CRM a medida.'),
+    'titulo': 'Agentes de IA multi rubro y Brote CRM para WhatsApp | Zyntra',
+    'descripcion': ('Agentes de IA para WhatsApp que atienden, filtran, agendan y venden, con su ficha '
+                    'técnica completa. Y Brote CRM, el CRM de WhatsApp que creamos con Imactions.'),
 
     'h1': 'Agentes de IA multi rubro, con la ficha técnica a la vista',
     'bajada': ('Un agente no es un contestador: lee la conversación, decide qué hacer y lo hace sobre '
@@ -114,28 +117,57 @@ PAGINA = {
             'tipo': 'lista',
             'id': 'crm',
             'fondo': True,
-            'h2': 'CRM de WhatsApp a medida',
-            'intro': ('Cuando el volumen pasa de un número y una persona, el agente necesita dónde vivir: '
-                      'un CRM donde todo el equipo ve las mismas conversaciones.'),
+            'h2': 'Brote CRM: nuestro CRM de WhatsApp',
+            'intro': ('Brote es el CRM de WhatsApp con agentes de IA que creamos junto con '
+                      '<a class="enlace" href="https://imactions.agency/" rel="noopener" target="_blank">'
+                      'Imactions</a>. Ya está en producción y lo usan empresas clientes. Es donde vive el '
+                      'agente cuando el volumen pasa de un número y una persona.'),
             'items': [
                 {'icono': 'personas', 'titulo': 'Bandeja compartida',
-                 'texto': 'Varias personas atienden el mismo número, cada chat con su responsable '
-                          'asignado.'},
+                 'texto': 'WhatsApp, Instagram y Messenger en la misma bandeja. Varias personas atienden '
+                          'el mismo número, cada chat con su responsable y sus notas internas.'},
                 {'icono': 'embudo', 'titulo': 'Embudos de venta',
-                 'texto': 'Cada conversación avanza por etapas que definís vos, y se ve cuántas hay '
-                          'trabadas en cada una.'},
+                 'texto': 'Cada conversación avanza por etapas que definís vos, se arrastra de una a otra '
+                          'y se ve cuántas hay trabadas en cada una.'},
                 {'icono': 'mail', 'titulo': 'Campañas con plantillas',
                  'texto': 'Envíos a listas filtradas con plantillas aprobadas por Meta, sin copiar y '
                           'pegar contacto por contacto.'},
                 {'icono': 'tablero', 'titulo': 'De qué anuncio vino cada cliente',
-                 'texto': 'Atribución de fuentes y anuncios, para saber qué campaña trae ventas y cuál '
-                          'solo trae mensajes.'},
-                {'icono': 'automatizacion', 'titulo': 'IA con supervisión',
-                 'texto': 'Los agentes de IA atienden adentro del CRM, y lo que dijeron y decidieron '
-                          'queda registrado para revisarlo y ajustarlo.'},
-                {'icono': 'bloques', 'titulo': 'Se instala como app',
-                 'texto': 'Funciona en la computadora y se instala en el celular, sin pasar por ninguna '
-                          'tienda de aplicaciones.'},
+                 'texto': 'Cada chat sabe de qué anuncio o link vino, y las ventas vuelven a Meta para '
+                          'que la campaña optimice por venta y no por mensaje.'},
+                {'icono': 'automatizacion', 'titulo': 'IA con cinco modos',
+                 'texto': 'Apagada, sugerencias, copiloto, autónoma o simplificada. En copiloto envía sola '
+                          'solo cuando su confianza supera el umbral que fijás; si no, deja la respuesta '
+                          'sugerida.'},
+                {'icono': 'turnos', 'titulo': 'Correo, calendario y tareas',
+                 'texto': 'La casilla de correo, las publicaciones del mes y las tareas del equipo, en el '
+                          'mismo lugar que los chats.'},
+            ],
+        },
+        {
+            'tipo': 'lista',
+            'h2': 'Ficha técnica de Brote CRM',
+            'intro': 'Con qué está construido, para que sepas qué hay debajo.',
+            'items': [
+                {'icono': 'bloques', 'titulo': 'Interfaz: React 19 y Vite',
+                 'texto': 'Con Tailwind 4 y TypeScript. Se instala como app en el celular (PWA), sin pasar '
+                          'por ninguna tienda.'},
+                {'icono': 'gestion', 'titulo': 'Servidor: Node.js y Express 5',
+                 'texto': 'Con la base SQLite que trae Node: no hay nada que compilar ni un servidor de '
+                          'base de datos aparte que mantener.'},
+                {'icono': 'automatizacion', 'titulo': 'IA: Claude, de Anthropic',
+                 'texto': 'Con salida estructurada, así la IA devuelve datos y no solo texto: etapa, '
+                          'etiquetas, calidad del lead. Cada empresa conecta su propia cuenta y ve cuánto '
+                          'consume.'},
+                {'icono': 'whatsapp', 'titulo': 'Canales: API oficial de Meta',
+                 'texto': 'WhatsApp Cloud API, Instagram y Messenger con los permisos oficiales, más el '
+                          'correo por IMAP.'},
+                {'icono': 'tablero', 'titulo': 'Medición: API de Conversiones',
+                 'texto': 'Links con UTM, atribución de anuncios que abren WhatsApp y eventos de lead '
+                          'calificado y de venta que vuelven a Meta.'},
+                {'icono': 'candado', 'titulo': 'Seguridad: roles y doble verificación',
+                 'texto': 'Permisos por rol (atención, supervisor, encargado y dueño), verificación en dos '
+                          'pasos y registro de lo que hace cada persona del equipo.'},
             ],
         },
         {
