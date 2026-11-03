@@ -10,3 +10,22 @@ rediseño total de Zyntra/ojito-video/build/
 # carpeta entra al repo los precios de costo quedan publicos en el dominio.
 # Se regeneran con: python tools/alianza_pdf.py
 salida-alianza/
+
+# Catalogo de servicios con la lista de precios completa, para mandar a
+# clientes por mano. Si entra al repo, GitHub Pages lo publica y la regla
+# del dueno es no publicar precios en el sitio.
+# Se regenera con: python tools/catalogo_pdf.py
+salida-clientes/
+# El generador tambien lleva la lista de precios en el codigo, y todo lo que
+# esta en el repo lo sirve Pages (tools/*.py incluido): queda solo local.
+tools/catalogo_pdf.py
+
+# Archivos internos: TODO lo que esta en este repo lo sirve GitHub Pages en
+# zyntraexperts.com (los .py y los .md incluidos) y el repo es publico en
+# GitHub. Hasta noviembre de 2026 estos tres se publicaban sin querer:
+# alianza_pdf.py lleva la lista MAYORISTA y los nombres de las agencias,
+# alianza_mails.py los mails que se les mandaron y AGENT_MEMORY.md las notas
+# internas del proyecto. Viven solo en la compu del dueno.
+AGENT_MEMORY.md
+tools/alianza_pdf.py
+tools/alianza_mails.py
