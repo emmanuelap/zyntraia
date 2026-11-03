@@ -7,6 +7,11 @@ mantenerlos: quien lo descarga ya mostro interes, no es una lista de precios
 en una pagina. La regla de "ningun precio en el sitio" sigue valiendo para
 el HTML.
 
+Definicion de los planes (dueno, 3/11/2026), la misma del catalogo de
+servicios (tools/catalogo_pdf.py): Esencial = armado con el PDF del negocio,
+botones, sin IA; Profesional = con IA que entiende, NO conversacional;
+Completo = conversacional con IA, entrenado con el PDF.
+
 En la matriz de planes se usa "Si" y la raya, no un tilde: el glifo del tilde
 no esta en las instancias estaticas que genera pdf_marca y saldria el
 cuadradito de caracter faltante.
@@ -26,9 +31,11 @@ FUNCIONES = [
     ('Cancelar y reprogramar desde el chat', SI, SI, SI),
     ('Menú de botones y listas interactivas', SI, SI, SI),
     ('Carga inicial y puesta en marcha', SI, SI, SI),
-    ('Conversación con IA en lenguaje natural', NO, SI, SI),
+    ('Información armada a partir de tu PDF', SI, SI, SI),
+    ('Entiende lo que escribe el cliente, con IA', NO, SI, SI),
     ('Recomienda servicios según lo que pide', NO, SI, SI),
-    ('Recuerda el hilo de la conversación', NO, SI, SI),
+    ('Conversación libre con IA, entrenada con tu PDF', NO, NO, SI),
+    ('Recuerda el hilo de la conversación', NO, NO, SI),
     ('Ficha del cliente y saludo por su nombre', NO, SI, SI),
     ('Seguimiento posterior al servicio', NO, SI, SI),
     ('Reactivación de clientes inactivos', NO, SI, SI),
@@ -51,8 +58,9 @@ def construir(Documento, C):
         'días. Responde consultas, agenda turnos con disponibilidad real, envía '
         'recordatorios y hace seguimiento, sin intervención humana.')
     d.parrafo(
-        'No es un menú de opciones con respuestas fijas. Entiende lo que el cliente '
-        'escribe en sus propias palabras, recuerda lo que venían hablando y sabe '
+        'Se arma a partir de un PDF con la información de tu negocio, y según el plan '
+        'atiende con menús de botones, con IA que entiende lo que el cliente escribe o '
+        'conversando con IA en lenguaje natural. En los planes con IA, además, sabe '
         'cuándo dejar de responder y avisar a una persona.')
     d.espacio(2)
     d.dato('24/7', 'Atiende siempre, también de madrugada.')
@@ -107,21 +115,24 @@ def construir(Documento, C):
     d.tabla(
         ['Plan', 'Pago único', 'Para quién es'],
         [['<b>Esencial</b>', '<b>USD 400</b>',
-          'El negocio que sólo quiere dejar de perder turnos por no contestar a tiempo. '
-          'El cliente elige de un menú de botones y reserva. Rápido, prolijo y sin vueltas.'],
+          'Armado a partir de tu PDF, con botones y <b>sin IA</b>. Tomamos tus preguntas '
+          'frecuentes, servicios, precios y horarios y los convertimos en menús: el '
+          'cliente elige opciones y reserva. Rápido, prolijo y sin vueltas.'],
          ['<b>Profesional</b>', '<b>USD 700</b>',
-          'El que quiere que parezca una persona. El cliente escribe como habla, el bot '
-          'entiende, recomienda, lo llama por su nombre y le hace seguimiento después. '
-          'Además recupera a los que dejaron de venir.'],
+          '<b>Con IA, no conversacional.</b> El cliente escribe con sus palabras y la IA '
+          'entiende qué quiere y lo lleva al paso correcto, pero responde con los mensajes '
+          'que definimos con vos. Lo llama por su nombre, le hace seguimiento y recupera a '
+          'los que dejaron de venir.'],
          ['<b>Completo</b>', '<b>USD 1.000</b>',
-          'El que además vende productos y cobra por WhatsApp. Suma catálogo, carrito, '
-          'control de stock, lista de espera, paquetes de sesiones y cobros con '
-          'Mercado Pago.']],
+          '<b>Conversacional con IA, entrenado con tu PDF.</b> Conversa en lenguaje '
+          'natural y contesta con lo que dice tu PDF. Además vende productos y cobra por '
+          'WhatsApp: catálogo, carrito, control de stock, lista de espera, paquetes de '
+          'sesiones y cobros con Mercado Pago.']],
         anchos=[15, 15, 70])
     d.importante(
-        'El plan <b>Profesional</b> es el que recomendamos para la mayoría de los '
-        'negocios: es el que convierte al bot en algo que parece una persona, y no en '
-        'un menú telefónico.',
+        'Para la mayoría de los negocios recomendamos el <b>Profesional</b>: el cliente '
+        'escribe como habla, sin menús, y las respuestas siguen siendo las que vos '
+        'aprobaste. Si querés que converse como una persona, el <b>Completo</b>.',
         'LA RECOMENDACIÓN')
     d.titulo3('Se puede empezar por abajo y subir después')
     d.parrafo(
@@ -305,7 +316,7 @@ def construir(Documento, C):
          ['Recomienda servicios según el problema que le cuenta', 'No puede recomendar nada'],
          ['Responde consultas de precios y de cómo trabaja el negocio',
           'Deriva a una persona todo lo que no sea un botón'],
-         ['Recuerda lo que venían hablando', 'Cada mensaje arranca de cero'],
+         ['Recuerda lo que venían hablando (plan Completo)', 'Cada mensaje arranca de cero'],
          ['Detecta casos delicados y deriva sola',
           'El cliente tiene que pedir hablar con alguien']],
         anchos=[50, 50])
