@@ -1796,3 +1796,98 @@ details.faq .respuesta p { color: var(--texto); }
    lectura, no una ficha que se compare de un vistazo con la de al lado. */
 #services .carrusel,
 #proyectos .carrusel { --por-vista: 1; --min-sin-js: 100%; }
+
+/* --------------------------------------------- 29. alianzas comerciales */
+
+/* Solo en la home, despues de Proyectos (al lado de Brote CRM, que es el
+   producto en comun). Los logos de Imactions son los oficiales y van con sus
+   colores, que son los unicos ajenos del sitio: imactions-claro.webp (letras
+   blancas) sobre fondo oscuro, imactions-oscuro.webp (letras grises) sobre
+   claro. Los puntos de la placa son textura del sistema (como .patron-puntos),
+   no un degradado. Toda la placa es el enlace a su sitio. */
+.alianza-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--gap-columna);
+    align-items: center;
+}
+.alianza-placa {
+    background-color: var(--tinta);
+    background-image: radial-gradient(circle at center, var(--divisor-tinta) 0 1.6px, transparent 1.8px);
+    background-size: 20px 20px;
+    border-radius: var(--r-tarjeta);
+    min-height: 290px;
+    padding: 36px 28px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    text-decoration: none;
+    color: var(--crema);
+    transition: var(--transicion);
+}
+.alianza-placa:hover { background-color: var(--tinta-hover); }
+.alianza-dupla {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+.alianza-x {
+    font-family: var(--mono);
+    font-size: 20px;
+    line-height: 1;
+    color: var(--sobre-tinta-3);
+}
+.alianza-dupla img {
+    display: block;
+    width: clamp(160px, 19vw, 230px);
+    height: auto;
+}
+.alianza-pie {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--sobre-tinta);
+    transition: var(--transicion);
+}
+.alianza-placa:hover .alianza-pie { color: var(--crema); }
+.alianza-texto .h-seccion { margin-top: 14px; }
+.alianza-texto .cuerpo    { margin-top: 14px; }
+.alianza-acciones {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+@media (max-width: 860px) {
+    .alianza-grid { grid-template-columns: 1fr; }
+    .alianza-placa { min-height: 230px; }
+}
+@media (max-width: 520px) {
+    .alianza-dupla { flex-direction: column; gap: 12px; }
+}
+
+/* "Creado junto con [logo]": la firma del aliado en Brote CRM */
+.firma-aliado {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    align-self: flex-start;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--texto-2);
+    transition: var(--transicion);
+}
+.firma-aliado img { display: block; height: 22px; width: auto; }
+.firma-aliado:hover { color: var(--tinta); }
+.acordeon--oscuro .firma-aliado { color: var(--sobre-tinta); }
+.acordeon--oscuro .firma-aliado:hover { color: var(--crema); }

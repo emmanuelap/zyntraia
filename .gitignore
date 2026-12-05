@@ -29,3 +29,6 @@ tools/catalogo_pdf.py
 AGENT_MEMORY.md
 tools/alianza_pdf.py
 tools/alianza_mails.py
+
+# Configuracion local de Claude Code (previsualizacion): no es parte del sitio
+.claude/
