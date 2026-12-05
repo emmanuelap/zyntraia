@@ -1891,3 +1891,31 @@ details.faq .respuesta p { color: var(--texto); }
 .firma-aliado:hover { color: var(--tinta); }
 .acordeon--oscuro .firma-aliado { color: var(--sobre-tinta); }
 .acordeon--oscuro .firma-aliado:hover { color: var(--crema); }
+
+/* ------------------------------------------ 30. causas en un desplegable */
+
+/* Dic 2026: la home mostraba demasiado abierto. Zyntra Causas ocupaba la
+   cuarta parte de la pagina en celular; ahora se ve el titulo y el programa
+   entero queda en un desplegable cerrado, el mismo patron que Servicios y
+   Portfolio: el que quiere, lo abre. Las tarjetas de adentro pasan al verde
+   del panel para despegarse del fondo del desplegable. */
+.acordeon--verde { background: #275C43; }
+.acordeon--verde > summary:hover,
+.acordeon--verde[open] > summary { background: #22513B; }
+.acordeon--verde .etiqueta { color: var(--sobre-verde); }
+.acordeon--verde .acordeon-texto h3,
+.acordeon--verde > summary:hover .acordeon-texto h3 { color: var(--crema); }
+.acordeon--verde .acordeon-texto p { color: var(--sobre-verde-2); }
+.acordeon--verde .acordeon-abrir {
+    background: var(--acento2);
+    color: var(--crema);
+    border-color: var(--sobre-verde);
+}
+.acordeon--verde > summary:hover .acordeon-abrir,
+.acordeon--verde[open] .acordeon-abrir {
+    background: var(--crema);
+    color: var(--tinta);
+    border-color: var(--crema);
+}
+.acordeon--verde .acordeon-cuerpo { border-top-color: #3A7A5C; }
+.acordeon--verde .tarjeta--verde-2 { background: var(--acento2); }
