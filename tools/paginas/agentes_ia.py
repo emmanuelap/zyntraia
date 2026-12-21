@@ -121,27 +121,38 @@ PAGINA = {
             'intro': ('Brote es el CRM de WhatsApp con agentes de IA que creamos junto con '
                       '<a class="enlace" href="https://imactions.agency/" rel="noopener" target="_blank">'
                       'Imactions</a>. Ya está en producción y lo usan empresas clientes. Es donde vive el '
-                      'agente cuando el volumen pasa de un número y una persona.'),
+                      'agente cuando el volumen pasa de un número y una persona: junta los canales, el '
+                      'equipo y las herramientas del negocio en un solo lugar.'),
             'items': [
-                {'icono': 'personas', 'titulo': 'Bandeja compartida',
-                 'texto': 'WhatsApp, Instagram y Messenger en la misma bandeja. Varias personas atienden '
-                          'el mismo número, cada chat con su responsable y sus notas internas.'},
-                {'icono': 'embudo', 'titulo': 'Embudos de venta',
-                 'texto': 'Cada conversación avanza por etapas que definís vos, se arrastra de una a otra '
-                          'y se ve cuántas hay trabadas en cada una.'},
-                {'icono': 'mail', 'titulo': 'Campañas con plantillas',
-                 'texto': 'Envíos a listas filtradas con plantillas aprobadas por Meta, sin copiar y '
-                          'pegar contacto por contacto.'},
+                {'icono': 'personas', 'titulo': 'Todos los canales, una bandeja',
+                 'texto': 'WhatsApp (con uno o varios números), Instagram, Messenger, Telegram, el chat '
+                          'de tu web, el correo y los SMS. Cada conversación tiene responsable, notas '
+                          'internas y toda su historia junta.'},
+                {'icono': 'chatbot', 'titulo': 'Llamadas desde el chat',
+                 'texto': 'Se llama con un botón y las entrantes suenan en el teléfono de quien atiende. '
+                          'Si lo activás, la llamada queda grabada y transcripta en la ficha del cliente.'},
+                {'icono': 'embudo', 'titulo': 'Embudos y puntaje de cada lead',
+                 'texto': 'Las conversaciones avanzan por etapas que definís vos, con valor estimado, '
+                          'motivo de pérdida y un puntaje de 0 a 100 que separa a los calientes de los '
+                          'fríos.'},
+                {'icono': 'automatizacion', 'titulo': 'Un equipo de agentes de IA',
+                 'texto': 'Cinco modos, de las sugerencias al piloto automático. Un coordinador le pasa '
+                          'cada consulta al especialista que corresponde, y pueden contestar con audios, '
+                          'entender los que llegan y recordar lo que el cliente contó antes.'},
+                {'icono': 'bloques', 'titulo': 'Workflows y campañas',
+                 'texto': 'Las automatizaciones se arman en un diagrama o se le piden a la IA en palabras, '
+                          'y quedan para revisar antes de activarlas. Las campañas salen por WhatsApp, SMS '
+                          'o email.'},
                 {'icono': 'tablero', 'titulo': 'De qué anuncio vino cada cliente',
                  'texto': 'Cada chat sabe de qué anuncio o link vino, y las ventas vuelven a Meta para '
                           'que la campaña optimice por venta y no por mensaje.'},
-                {'icono': 'automatizacion', 'titulo': 'IA con cinco modos',
-                 'texto': 'Apagada, sugerencias, copiloto, autónoma o simplificada. En copiloto envía sola '
-                          'solo cuando su confianza supera el umbral que fijás; si no, deja la respuesta '
-                          'sugerida.'},
-                {'icono': 'turnos', 'titulo': 'Correo, calendario y tareas',
-                 'texto': 'La casilla de correo, las publicaciones del mes y las tareas del equipo, en el '
-                          'mismo lugar que los chats.'},
+                {'icono': 'cobros', 'titulo': 'Presupuestos, cobros y documentos',
+                 'texto': 'Presupuestos que el cliente acepta con un link, cobros con Mercado Pago o '
+                          'Stripe que registran la venta solos, y contratos o constancias armados con sus '
+                          'datos.'},
+                {'icono': 'gestion', 'titulo': 'Conectado con lo que ya usás',
+                 'texto': 'HubSpot, Salesforce y Kommo; Google Sheets y Calendar; Slack, Trello, ClickUp '
+                          'y Asana; Tango para el stock y Tokko Broker para inmobiliarias.'},
             ],
         },
         {
@@ -153,18 +164,26 @@ PAGINA = {
                  'texto': 'Con Tailwind 4 y TypeScript. Se instala como app en el celular (PWA), sin pasar '
                           'por ninguna tienda.'},
                 {'icono': 'gestion', 'titulo': 'Servidor: Node.js y Express 5',
-                 'texto': 'Con la base SQLite que trae Node: no hay nada que compilar ni un servidor de '
-                          'base de datos aparte que mantener.'},
+                 'texto': 'En TypeScript de punta a punta, con pruebas automáticas de cada módulo que '
+                          'corren antes de publicar un cambio.'},
+                {'icono': 'candado', 'titulo': 'Datos: PostgreSQL en Supabase',
+                 'texto': 'Cada empresa ve solo lo suyo. Las tablas tienen seguridad por fila y la API '
+                          'pública de la base no lee ni escribe nada: solo el servidor habla con ella.'},
                 {'icono': 'automatizacion', 'titulo': 'IA: Claude, de Anthropic',
-                 'texto': 'Con salida estructurada, así la IA devuelve datos y no solo texto: etapa, '
-                          'etiquetas, calidad del lead. Cada empresa conecta su propia cuenta y ve cuánto '
+                 'texto': 'Con salida estructurada, así devuelve etapa, etiquetas y calidad del lead, no '
+                          'solo texto. Un segundo chequeo compara precios, stock, plazos y links con lo que '
+                          'sabe el agente y corrige lo inventado. Cada empresa elige el modelo y ve cuánto '
                           'consume.'},
-                {'icono': 'whatsapp', 'titulo': 'Canales: API oficial de Meta',
-                 'texto': 'WhatsApp Cloud API, Instagram y Messenger con los permisos oficiales, más el '
-                          'correo por IMAP.'},
+                {'icono': 'whatsapp', 'titulo': 'Canales: APIs oficiales',
+                 'texto': 'WhatsApp Cloud API con coexistencia, Instagram y Messenger con los permisos de '
+                          'Meta, bot de Telegram, correo por IMAP y SMTP, y SMS y llamadas con Twilio.'},
                 {'icono': 'tablero', 'titulo': 'Medición: API de Conversiones',
                  'texto': 'Links con UTM, atribución de anuncios que abren WhatsApp y eventos de lead '
                           'calificado y de venta que vuelven a Meta.'},
+                {'icono': 'apps', 'titulo': 'Integración: API, webhooks y MCP',
+                 'texto': 'API con claves por permiso, webhooks firmados con reintentos y un servidor MCP '
+                          'para consultar métricas o dejar borradores desde Claude, ChatGPT o Gemini. Lo que '
+                          'falte se conecta con Zapier, Make o n8n.'},
                 {'icono': 'candado', 'titulo': 'Seguridad: roles y doble verificación',
                  'texto': 'Permisos por rol (atención, supervisor, encargado y dueño), verificación en dos '
                           'pasos y registro de lo que hace cada persona del equipo.'},

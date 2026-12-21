@@ -41,12 +41,17 @@ se adapta a cualquier rubro; las cuentas quedan a nombre del negocio.
 
 Brote CRM: CRM de WhatsApp con agentes de IA, creado por Zyntra junto con la agencia
 Imactions (https://imactions.agency/). En produccion y en uso por empresas clientes.
-WhatsApp, Instagram y Messenger en una bandeja compartida por todo el equipo, embudos
-de venta por etapas, campanas con plantillas aprobadas por Meta, atribucion de anuncios
-y API de Conversiones de Meta, agentes de IA con cinco modos (de sugerencias a
-autonomo) y supervision, correo, calendario y tareas. Stack: React 19, Vite, Tailwind 4,
-Node.js, Express 5, SQLite, Claude de Anthropic, WhatsApp Cloud API; se instala como app
-(PWA). Roles y permisos, verificacion en dos pasos y registro de actividad.
+WhatsApp (uno o varios numeros), Instagram, Messenger, Telegram, chat web, correo, SMS
+y llamadas con grabacion en una bandeja compartida por todo el equipo. Embudos de venta
+con puntaje de leads, workflows con editor visual, campanas por WhatsApp, SMS y email,
+atribucion de anuncios y API de Conversiones de Meta, presupuestos y cobros con Mercado
+Pago o Stripe. Agentes de IA con cinco modos (de sugerencias a autonomo), coordinador y
+especialistas, respuestas por voz, memoria del cliente, autocorreccion y supervision.
+Integraciones con HubSpot, Salesforce, Kommo, Google Sheets y Calendar, Slack, Trello,
+ClickUp, Asana, Tango y Tokko Broker; API, webhooks y servidor MCP. Stack: React 19,
+Vite, Tailwind 4, TypeScript, Node.js, Express 5, PostgreSQL en Supabase, Claude de
+Anthropic, WhatsApp Cloud API y Twilio; se instala como app (PWA). Roles y permisos,
+verificacion en dos pasos y registro de actividad.
 
 ## Rubros que atendemos
 
@@ -91,6 +96,13 @@ capturas y sin mencion publica.
   check-in QR, facturacion AFIP y analytics. Multi-gym y multi-idioma.
 - Stratos Mobile: app nativa iOS y Android para socios del gimnasio. Plan activo,
   reserva de clases, check-in QR, rutinas y cronometro de entrenamiento.
+- CRM Imactions: CRM de gestion hecho a medida para la agencia Imactions
+  (https://imactions.agency/). Reemplazo sus planillas de revenue, ventas y
+  cancelaciones: revenue recurrente que se actualiza solo, dashboard maestro con
+  facturacion, EBITDA, churn y CAC / LTV por canal, riesgo de baja con puntaje,
+  facturacion electronica ARCA, portal del cliente, propuestas online y resumen con IA
+  antes de cada reunion. Stack: React, Vite, TypeScript, Node.js, Express, PostgreSQL en
+  Supabase, Vercel y Claude de Anthropic.
 - Mini Turnos App: gestion de turnos online personalizable por rubro.
 - FactuApp: facturacion electronica de escritorio con AFIP WSFEv1 y CAE real.
 - Marroquineria Victoria: sitio y catalogo (https://marroquineriavictoria.com/).
