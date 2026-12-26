@@ -7,11 +7,11 @@ Todo lo que dice sale de los agentes que ya estan armados (el de estetica y el
 de la muebleria) y del CRM. Sin nombres de clientes ni de socios, sin precios
 y sin cifras: las unicas publicables estan en AGENT_MEMORY.md.
 
-El CRM es Brote CRM, creado junto con Imactions (con enlace a
+El CRM es Morphy CRM, creado junto con Imactions (con enlace a
 https://imactions.agency/). El dueno confirmo el 2/11/2026 que esta en
 produccion con clientes: se dice asi, SIN cantidad de clientes, porque no hay
 una cifra confirmada. Las capturas van en el portfolio de la home, con datos
-de ejemplo. Solo se nombran funciones que estan en el codigo (E:\\CRM); la
+de ejemplo. Solo se nombran funciones que estan en el codigo; la
 conexion con Google Ads queda afuera hasta que este andando con una cuenta
 real.
 
@@ -25,9 +25,9 @@ PAGINA = {
     'icono': 'hub',
     'ojito': 'abierto',
 
-    'titulo': 'Agentes de IA multi rubro y Brote CRM para WhatsApp | Zyntra',
+    'titulo': 'Agentes de IA multi rubro y Morphy CRM para WhatsApp | Zyntra',
     'descripcion': ('Agentes de IA para WhatsApp que atienden, filtran, agendan y venden, con su ficha '
-                    'técnica completa. Y Brote CRM, el CRM de WhatsApp que creamos con Imactions.'),
+                    'técnica completa. Y Morphy CRM, el CRM de WhatsApp que creamos con Imactions.'),
 
     'h1': 'Agentes de IA multi rubro, con la ficha técnica a la vista',
     'bajada': ('Un agente no es un contestador: lee la conversación, decide qué hacer y lo hace sobre '
@@ -117,8 +117,8 @@ PAGINA = {
             'tipo': 'lista',
             'id': 'crm',
             'fondo': True,
-            'h2': 'Brote CRM: nuestro CRM de WhatsApp',
-            'intro': ('Brote es el CRM de WhatsApp con agentes de IA que creamos junto con '
+            'h2': 'Morphy CRM: nuestro CRM de WhatsApp',
+            'intro': ('Morphy es el CRM de WhatsApp con agentes de IA que creamos junto con '
                       '<a class="enlace" href="https://imactions.agency/" rel="noopener" target="_blank">'
                       'Imactions</a>. Ya está en producción y lo usan empresas clientes. Es donde vive el '
                       'agente cuando el volumen pasa de un número y una persona: junta los canales, el '
@@ -157,7 +157,7 @@ PAGINA = {
         },
         {
             'tipo': 'lista',
-            'h2': 'Ficha técnica de Brote CRM',
+            'h2': 'Ficha técnica de Morphy CRM',
             'intro': 'Con qué está construido, para que sepas qué hay debajo.',
             'items': [
                 {'icono': 'bloques', 'titulo': 'Interfaz: React 19 y Vite',
