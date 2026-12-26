@@ -2,13 +2,10 @@
 """
 Propuesta del chatbot de WhatsApp.
 
-Es el unico documento del sitio que lleva precios, y el dueno decidio
-mantenerlos: quien lo descarga ya mostro interes, no es una lista de precios
-en una pagina. La regla de "ningun precio en el sitio" sigue valiendo para
-el HTML.
+Sin precios: ni los nuestros ni los de terceros. Vale para todo lo que se
+publica, HTML y PDF.
 
-Definicion de los planes (dueno, 3/11/2026), la misma del catalogo de
-servicios (tools/catalogo_pdf.py): Esencial = armado con el PDF del negocio,
+Definicion de los planes (dueno, 3/11/2026): Esencial = armado con el PDF del negocio,
 botones, sin IA; Profesional = con IA que entiende, NO conversacional;
 Completo = conversacional con IA, entrenado con el PDF.
 
@@ -50,7 +47,7 @@ FUNCIONES = [
 
 def construir(Documento, C):
     d = Documento('propuesta-chatbot-zyntra', TITULO, SUBTITULO, pie=PIE, lid=.16)
-    d.portada(['Tres planes, pago único. Importes en dólares estadounidenses.'])
+    d.portada(['Tres planes. El presupuesto se arma para tu caso.'])
 
     d.seccion('', 'Qué es')
     d.parrafo(
@@ -109,26 +106,26 @@ def construir(Documento, C):
     d.salto()
 
     # ------------------------------------------------------------------ 02
-    d.seccion('02', 'Planes y precios',
+    d.seccion('02', 'Los tres planes',
               'Tres alcances posibles. Todos incluyen la puesta en marcha, la carga '
               'inicial de datos y las pruebas junto al equipo. Se paga una sola vez.')
     d.tabla(
-        ['Plan', 'Pago único', 'Para quién es'],
-        [['<b>Esencial</b>', '<b>USD 400</b>',
+        ['Plan', 'Para quién es'],
+        [['<b>Esencial</b>',
           'Armado a partir de tu PDF, con botones y <b>sin IA</b>. Tomamos tus preguntas '
           'frecuentes, servicios, precios y horarios y los convertimos en menús: el '
           'cliente elige opciones y reserva. Rápido, prolijo y sin vueltas.'],
-         ['<b>Profesional</b>', '<b>USD 700</b>',
+         ['<b>Profesional</b>',
           '<b>Con IA, no conversacional.</b> El cliente escribe con sus palabras y la IA '
           'entiende qué quiere y lo lleva al paso correcto, pero responde con los mensajes '
           'que definimos con vos. Lo llama por su nombre, le hace seguimiento y recupera a '
           'los que dejaron de venir.'],
-         ['<b>Completo</b>', '<b>USD 1.000</b>',
+         ['<b>Completo</b>',
           '<b>Conversacional con IA, entrenado con tu PDF.</b> Conversa en lenguaje '
           'natural y contesta con lo que dice tu PDF. Además vende productos y cobra por '
           'WhatsApp: catálogo, carrito, control de stock, lista de espera, paquetes de '
           'sesiones y cobros con Mercado Pago.']],
-        anchos=[15, 15, 70])
+        anchos=[18, 82])
     d.importante(
         'Para la mayoría de los negocios recomendamos el <b>Profesional</b>: el cliente '
         'escribe como habla, sin menús, y las respuestas siguen siendo las que vos '
@@ -153,20 +150,19 @@ def construir(Documento, C):
     # ------------------------------------------------------------------ 03
     d.seccion('03', 'Mantenimiento y soporte',
               'WhatsApp cambia políticas, las plataformas rotan credenciales y los '
-              'negocios cambian precios y horarios. El abono mensual cubre que todo '
+              'negocios cambian precios y horarios. El mantenimiento cubre que todo '
               'eso no rompa el sistema.')
     d.tabla(
-        ['Concepto', 'Modalidad', 'USD'],
+        ['Qué cubre', 'Modalidad'],
         [['Monitoreo, actualizaciones, ajustes de textos, cambios de precios y '
           'horarios, y resolución de incidentes con prioridad',
-          'Mensual · opcional', '<b>50</b>']],
-        anchos=[62, 26, 12])
+          'Mensual · opcional']],
+        anchos=[72, 28])
     d.titulo3('Si no se contrata el mantenimiento mensual')
     d.parrafo(
-        'Cada intervención se cotiza por separado, y la tarifa depende de la índole '
-        'del problema: no es lo mismo un ajuste de texto que una caída del servicio o '
+        'Cada intervención se cotiza por separado, según la índole del problema: no es lo mismo un ajuste de texto que una caída del servicio o '
         'un cambio de políticas de WhatsApp que obligue a rehacer una integración. El '
-        'abono mensual cubre todo eso sin costo adicional y con prioridad de atención.')
+        'mantenimiento mensual cubre todo eso, con prioridad de atención.')
 
     # ------------------------------------------------------------------ 04
     d.seccion('04', 'Requisitos para funcionar',
@@ -186,7 +182,7 @@ def construir(Documento, C):
         'Cuenta de Meta Business con verificación de empresa: CUIT y constancia de '
         'inscripción.',
         'Cuenta de Google para el calendario donde se agendan los turnos.',
-        'Tarjeta de crédito internacional para las plataformas que se abonan en dólares.'])
+        'Tarjeta de crédito internacional para contratar las plataformas.'])
     d.importante(
         'Meta demora entre 1 y 15 días hábiles en verificar una empresa. Sin ese '
         'trámite el número queda limitado y no puede escribirle a cualquier cliente. '
@@ -196,95 +192,80 @@ def construir(Documento, C):
     d.salto()
 
     # ------------------------------------------------------------------ 05
-    d.seccion('05', 'Costos de funcionamiento',
-              'Además del desarrollo, el sistema necesita servicios de terceros para '
-              'funcionar. Los contrata y abona directamente el negocio, a nombre '
-              'propio. Hay dos formas de resolverlo.')
+    d.seccion('05', 'Servicios que necesita para funcionar',
+              'El sistema se apoya en servicios de terceros. Los contrata y abona '
+              'directamente el negocio, a nombre propio. Hay dos formas de resolverlo.')
     d.titulo3('Opción A · Servidor propio')
     d.parrafo(
         'El motor de automatización corre en un servidor privado (VPS) a nombre del '
-        'negocio. Es la opción más económica a largo plazo y sin límites de uso.')
+        'negocio, sin límites de uso.')
     d.tabla(
-        ['Concepto', 'Detalle', 'USD / mes'],
-        [['Servidor VPS', '8 GB RAM · uso ilimitado', '9'],
-         ['WhatsApp Business API', 'Meta · según volumen de mensajes', '24'],
-         ['Inteligencia artificial', 'Claude API · procesamiento de mensajes', '7'],
-         ['Base de datos', 'Plan gratuito', '0'],
-         ['Meta Business', 'Cuenta de empresa', '0'],
-         ['Dominio', 'Subdominio propio del negocio', '1'],
-         ['<b>Total mensual</b>', '', '<b>USD 41</b>']],
-        anchos=[30, 55, 15])
-    d.parrafo('Costo único adicional: línea telefónica nueva, aproximadamente USD 8.',
-              'chico')
+        ['Servicio', 'Detalle'],
+        [['Servidor VPS', '8 GB RAM · uso ilimitado'],
+         ['WhatsApp Business API', 'Meta · según volumen de mensajes'],
+         ['Inteligencia artificial', 'Claude API · procesamiento de mensajes'],
+         ['Base de datos', 'Clientes, turnos, pedidos e historial'],
+         ['Meta Business', 'Cuenta de empresa'],
+         ['Dominio', 'Subdominio propio del negocio']],
+        anchos=[35, 65])
 
     d.titulo3('Opción B · Plataforma en la nube')
     d.parrafo(
         'Sin servidor propio: el motor corre en la nube y se contrata como un servicio '
         'mensual más. No requiere mantener un servidor, pero se paga por volumen de uso.')
     d.tabla(
-        ['Concepto', 'Detalle', 'USD / mes'],
-        [['Plataforma en la nube', 'Plan según volumen de operaciones', '60 – 120'],
-         ['WhatsApp Business API', 'Meta · según volumen de mensajes', '24'],
-         ['Inteligencia artificial', 'Claude API · procesamiento de mensajes', '7'],
-         ['Base de datos', 'Plan gratuito', '0'],
-         ['Meta Business', 'Cuenta de empresa', '0'],
-         ['<b>Total mensual</b>', '', '<b>USD 91 – 151</b>']],
-        anchos=[30, 55, 15])
+        ['Servicio', 'Detalle'],
+        [['Plataforma en la nube', 'Plan según volumen de operaciones'],
+         ['WhatsApp Business API', 'Meta · según volumen de mensajes'],
+         ['Inteligencia artificial', 'Claude API · procesamiento de mensajes'],
+         ['Base de datos', 'Clientes, turnos, pedidos e historial'],
+         ['Meta Business', 'Cuenta de empresa']],
+        anchos=[35, 65])
     d.importante(
-        'La Opción A cuesta menos de la mitad y no tiene techo de uso: la diferencia es '
-        'de USD 600 a 1.320 por año, con exactamente las mismas funciones. La Opción B '
-        'tiene sentido sólo si el negocio prefiere no tener ningún servidor a su nombre.',
+        'Recomendamos la <b>Opción A</b>: tiene exactamente las mismas funciones y no '
+        'tiene techo de uso. La Opción B tiene sentido sólo si el negocio prefiere no '
+        'tener ningún servidor a su nombre.',
         'LA RECOMENDACIÓN')
 
     d.salto()
 
     # ------------------------------------------------------------------ 06
-    d.seccion('06', 'Cómo cobra Meta los mensajes',
-              'Meta no cobra una mensualidad por WhatsApp: cobra por mensaje enviado, y '
-              'el precio cambia según la categoría del mensaje. La categoría no la '
-              'elige el negocio: la asigna Meta al revisar cada plantilla.')
+    d.seccion('06', 'Cómo clasifica Meta los mensajes',
+              'Meta separa los mensajes en categorías y cada una tiene sus reglas. La '
+              'categoría no la elige el negocio: la asigna Meta al revisar cada '
+              'plantilla.')
     d.tabla(
-        ['Categoría', 'Cuándo se usa', 'Costo'],
+        ['Categoría', 'Cuándo se usa'],
         [['<b>Servicio</b>', 'Todo lo que el chatbot responde dentro de las 24 h desde '
-          'que el cliente escribió', 'Sin cargo'],
+          'que el cliente escribió'],
          ['<b>Utilidad</b>', 'Confirmaciones, recordatorios y avisos sobre algo que el '
-          'cliente ya hizo', 'Bajo'],
+          'cliente ya hizo'],
          ['<b>Marketing</b>', 'Promociones, reactivación de clientes inactivos y '
-          'pedidos de reseña', 'El más alto']],
-        anchos=[18, 62, 20])
+          'pedidos de reseña']],
+        anchos=[22, 78])
     d.importante(
-        'La ventana de 24 horas es lo que define la factura. Mientras la conversación '
-        'la inicie el cliente, todo lo que el chatbot conteste durante las 24 horas '
-        'siguientes no tiene costo por mensaje. El cargo aparece únicamente cuando el '
-        'negocio escribe primero: un recordatorio de turno, una promoción, un aviso de '
-        'pedido listo.')
-    d.parrafo(
-        'Por eso la mayor parte del uso diario de un chatbot de atención es gratuita: '
-        'el cliente pregunta y el bot responde. Lo que se paga son los mensajes que '
-        'salen por iniciativa del negocio.')
-
-    d.salto()
+        'La ventana de 24 horas es la que ordena todo. Mientras la conversación la inicie '
+        'el cliente, el chatbot puede contestarle con libertad durante las 24 horas '
+        'siguientes. Cuando el negocio escribe primero (un recordatorio de turno, una '
+        'promoción, un aviso de pedido listo) hace falta una plantilla aprobada.')
 
     d.seccion('', 'Cosas que conviene saber de antemano')
     d.vinetas([
         '<b>La clasificación la decide Meta y puede cambiarla después.</b> Una plantilla '
-        'enviada como utilidad puede quedar como marketing, y su costo sube sin que el '
-        'negocio haya modificado nada. Ya nos pasó durante el desarrollo: dos plantillas '
-        'de seguimiento post-tratamiento fueron reclasificadas.',
+        'enviada como utilidad puede quedar como marketing sin que el negocio haya '
+        'modificado nada. Ya nos pasó durante el desarrollo: dos plantillas de '
+        'seguimiento post-tratamiento fueron reclasificadas.',
         '<b>Los mensajes de marketing exigen consentimiento.</b> Sólo se le pueden enviar '
         'a quien lo aceptó de forma explícita. El sistema ya lo controla: si no hay '
         'consentimiento, el envío se cancela solo en vez de mandarse. El cliente puede '
         'darse de baja respondiendo BAJA.',
         '<b>Si el cliente no responde, la ventana se cierra.</b> Pasadas las 24 horas '
-        'desde su último mensaje, para volver a escribirle hace falta una plantilla '
-        'paga. Por eso el chatbot está pensado para resolver la consulta mientras la '
-        'conversación está viva.',
-        '<b>La tarifa depende del país del cliente.</b> Argentina tiene la suya. Y los '
-        'descuentos por volumen de Meta aplican sólo a los mensajes de utilidad: los de '
-        'marketing pagan tarifa plena siempre.',
-        '<b>Meta anunció un cambio para el 1 de octubre de 2026:</b> los mensajes de '
-        'servicio y de utilidad dentro de la ventana de 24 horas dejarían de ser '
-        'gratuitos. Conviene reconfirmar la tarifa vigente al momento de contratar.'])
+        'desde su último mensaje, para volver a escribirle hace falta una plantilla. Por '
+        'eso el chatbot está pensado para resolver la consulta mientras la conversación '
+        'está viva.',
+        '<b>Las tarifas las fija Meta y las cambia cada tanto.</b> Dependen de la '
+        'categoría del mensaje y del país del cliente. Las vigentes las vemos juntos '
+        'antes de contratar.'])
 
     d.seccion('', 'Cada mensaje automático necesita aprobación')
     d.parrafo(
@@ -299,16 +280,15 @@ def construir(Documento, C):
         'atiende consultas desde el primer día, pero los mensajes automáticos se '
         'habilitan cuando Meta termina de revisar.')
     d.parrafo(
-        'Un rechazo no es un problema: se corrige y se reenvía sin costo ni penalidad. '
+        'Un rechazo no es un problema: se corrige y se reenvía sin penalidad. '
         'El motivo más común es haber elegido la categoría equivocada.', 'chico')
 
     d.salto()
 
     # ------------------------------------------------------------------ 07
     d.seccion('07', 'Sobre la inteligencia artificial',
-              'En los planes Profesional y Completo, la IA se puede desactivar y eso '
-              'baja el costo mensual en USD 7. Conviene saber qué se pierde antes de '
-              'decidirlo.')
+              'En los planes Profesional y Completo, la IA se puede desactivar. Conviene '
+              'saber qué se pierde antes de decidirlo.')
     d.tabla(
         ['Con inteligencia artificial', 'Sin inteligencia artificial'],
         [['Entiende lo que el cliente escribe en sus propias palabras',
@@ -323,7 +303,7 @@ def construir(Documento, C):
     d.parrafo(
         'Sin IA el chatbot sigue agendando, cancelando y tomando pedidos correctamente. '
         'Lo que pierde es la conversación: deja de parecer una persona y pasa a ser un '
-        'menú telefónico. Por USD 7 al mes, recomendamos mantenerla.')
+        'menú telefónico. Recomendamos mantenerla.')
 
     # ------------------------------------------------------------------ 08
     d.seccion('08', 'Funciones que se cotizan aparte',
@@ -341,17 +321,10 @@ def construir(Documento, C):
                                               'facturación o CRM que el negocio ya use.']],
         anchos=[30, 70])
 
-    d.seccion('', 'Sobre los costos de terceros')
     d.parrafo(
-        'Los servicios de terceros —servidor, WhatsApp Business API, inteligencia '
-        'artificial, base de datos y línea telefónica— se contratan y abonan '
-        'directamente por el negocio, a nombre propio. Zyntra no interviene en esos '
-        'pagos ni los intermedia.')
-    d.parrafo(
-        'En el plan Completo, Mercado Pago cobra además una comisión aproximada del '
-        '6,29% + IVA sobre cada operación cobrada. Los importes de esta propuesta son '
-        'estimaciones según las tarifas vigentes y pueden variar si las plataformas '
-        'actualizan sus precios.', 'chico')
+        'Los servicios de terceros se contratan y abonan directamente por el negocio, a '
+        'nombre propio. Zyntra no interviene en esos pagos ni los intermedia. En el plan '
+        'Completo, Mercado Pago cobra además su comisión sobre cada operación.', 'chico')
 
     d.cierre(
         '¿Avanzamos?',

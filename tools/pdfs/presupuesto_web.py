@@ -1,23 +1,24 @@
 # -*- coding: utf-8 -*-
 """
-Presupuesto de sitio web.
+Propuesta de sitio web.
 
-Este NO esta enlazado desde el sitio: se manda a mano cuando una consulta ya
-avanzo. Por eso lleva precios cerrados sin conflicto con la regla de no
-publicar precios en la web.
+NO esta enlazado desde el sitio: se manda a mano cuando una consulta ya
+avanzo. Igual va SIN precios, ni propios ni de terceros, porque el archivo se
+puede abrir desde la web. Conserva el nombre presupuesto-sitio-web.pdf para no
+romper los enlaces ya enviados.
 """
 
 TITULO = 'Sitio web para tu comercio'
-SUBTITULO = ('Tres opciones, precios cerrados y plazos escritos. Para negocios '
+SUBTITULO = ('Tres opciones, con alcances claros y plazos escritos. Para negocios '
              'que ya tienen redes y todavía no tienen web.')
-ROTULO = 'Presupuesto'
-PIE = 'Presupuesto de sitio web'
+ROTULO = 'Propuesta de servicio'
+PIE = 'Propuesta de sitio web'
 
 
 def construir(Documento, C):
     d = Documento('presupuesto-sitio-web', TITULO, SUBTITULO,
                   rotulo=ROTULO, pie=PIE, lid=0)
-    d.portada(['Importes en dólares estadounidenses. Validez: 15 días.'])
+    d.portada(['El presupuesto se arma para tu caso, después de la primera charla.'])
 
     d.seccion('', 'Ya tenés Instagram. ¿Para qué una web?',
               'Es la primera pregunta que nos hacen, y es una buena pregunta. Si tus '
@@ -45,13 +46,11 @@ def construir(Documento, C):
 
     # ------------------------------------------------------------------ 01
     d.seccion('01', 'Las tres opciones de un vistazo',
-              'Los precios son cerrados: lo que figura acá es lo que pagás. No hay '
-              'costos que aparecen después.')
+              'Cada opción suma sobre la anterior. El presupuesto te lo pasamos cerrado y '
+              'por escrito antes de empezar.')
     d.tabla(
         ['', 'Presencia', 'Catálogo', 'Sistema'],
-        [['<b>Precio final</b>', '<b>USD 500</b>', '<b>USD 850</b>', '<b>USD 1.200</b>'],
-         ['En 2 pagos mensuales', '2 × USD 250', '2 × USD 425', '2 × USD 600'],
-         ['Plazo de entrega', '7 días', '12 a 15 días', '20 a 25 días'],
+        [['Plazo de entrega', '7 días', '12 a 15 días', '20 a 25 días'],
          ['Secciones del sitio', '1 página', '4 a 5', 'hasta 8'],
          ['Redes + mapa + cómo llegar', 'Sí', 'Sí', 'Sí'],
          ['Ficha de Google Business', 'Sí', 'Sí', 'Sí'],
@@ -102,9 +101,9 @@ def construir(Documento, C):
     d.salto()
 
     # ------------------------------------------------------------------ 03
-    d.seccion('03', 'Presencia · USD 500',
+    d.seccion('03', 'Presencia',
               'Para el comercio que necesita existir en Google y tener un lugar propio '
-              'adonde mandar a la gente. O 2 pagos mensuales de USD 250.')
+              'adonde mandar a la gente.')
     d.titulo3('Qué se hace')
     d.vinetas([
         'Sitio de una página con portada, qué vendés, sobre el negocio, ubicación y '
@@ -120,10 +119,10 @@ def construir(Documento, C):
         'necesitás mostrar y ordenar lo que vendés, el plan que corresponde es Catálogo.')
 
     # ------------------------------------------------------------------ 04
-    d.seccion('04', 'Catálogo · USD 850',
+    d.seccion('04', 'Catálogo',
               'Para el comercio que quiere mostrar todo lo que vende, ordenado, y dejar '
-              'de contestar el mismo precio veinte veces por día. O 2 pagos mensuales '
-              'de USD 425. Todo lo del plan Presencia, más:')
+              'de contestar lo mismo veinte veces por día. Todo lo del plan Presencia, '
+              'más:')
     d.vinetas([
         'Sitio de 4 a 5 secciones en lugar de una sola página.',
         'Catálogo navegable por categorías, con foto, descripción y precio si querés '
@@ -142,14 +141,13 @@ def construir(Documento, C):
     d.salto()
 
     # ------------------------------------------------------------------ 05
-    d.seccion('05', 'Sistema · USD 1.200',
+    d.seccion('05', 'Sistema',
               'Para el comercio que además quiere manejar su catálogo solo, sin depender '
-              'de nadie para cambiar un precio. O 2 pagos mensuales de USD 600, también '
-              'en 3 de USD 400. Todo lo del plan Catálogo, más:')
+              'de nadie para cambiar un precio. Todo lo del plan Catálogo, más:')
     d.vinetas([
         'Sitio de hasta 8 secciones y fotos sin tope.',
         'Catálogo autoadministrable: editás productos y precios desde una planilla y la '
-        'web se actualiza sola. Sin costo mensual de sistema y sin depender de nosotros.',
+        'web se actualiza sola. Sin depender de nosotros.',
         'Tarjeta NFC de reseñas, diseñada y entregada física: el cliente apoya el celular '
         'y cae directo en la pantalla para calificarte.',
         'Página adicional para promociones o campañas puntuales.',
@@ -163,12 +161,12 @@ def construir(Documento, C):
               'pueden sumar a cualquiera de los tres planes, en el momento o más '
               'adelante.')
     d.tabla(
-        ['Adicional', 'Qué resuelve', 'Precio'],
+        ['Adicional', 'Qué resuelve'],
         [['Turnos y reservas online', 'Tus clientes reservan solos las 24 horas, con '
-          'recordatorio automático antes del turno.', 'A consultar'],
+          'recordatorio automático antes del turno.'],
          ['Chatbot de WhatsApp', 'Responde consultas y deriva a una persona cuando hace '
-          'falta, sin que tengas que estar.', 'A consultar']],
-        anchos=[26, 56, 18])
+          'falta, sin que tengas que estar.']],
+        anchos=[32, 68])
     d.parrafo(
         'Los cotizamos después de entender tu operación, porque un sistema de turnos '
         'para un consultorio y otro para un salón con cinco profesionales no son el '
@@ -180,8 +178,7 @@ def construir(Documento, C):
     d.seccion('07', 'Plan de mantenimiento, opcional',
               'Los tres planes se entregan funcionando y son tuyos. El mantenimiento es '
               'opcional: no lo necesitás para que el sitio siga andando.')
-    d.dato('USD 60', 'por mes, para el que prefiere no ocuparse de nada y que alguien '
-                     'esté mirando.')
+    d.parrafo('Es para el que prefiere no ocuparse de nada y que alguien esté mirando:')
     d.vinetas([
         'Cambios menores: precios, fotos, horarios, textos y productos nuevos.',
         'Respaldos periódicos del sitio.',
@@ -196,32 +193,17 @@ def construir(Documento, C):
 
     # ------------------------------------------------------------------ 08
     d.seccion('08', 'Dominio y hosting: lo contratás vos',
-              'Son los dos únicos costos que no van dentro del presupuesto, y es a '
+              'Son lo único que no va dentro del presupuesto, y es a '
               'propósito: quedan a tu nombre, con tu tarjeta y bajo tu control. Nadie te '
               'puede tomar de rehén tu propio sitio.')
     d.parrafo(
-        'Nosotros te acompañamos en la contratación y dejamos todo configurado. Para que '
-        'tengas una referencia, estos son valores aproximados de Hostinger, una de las '
-        'opciones más económicas del mercado:')
-    d.tabla(
-        ['Concepto', 'Referencia', 'Aclaración'],
-        [['Hosting, plan de entrada', 'Desde USD 3 por mes',
-          'Ese precio requiere contratar 48 meses por adelantado.'],
-         ['Hosting, precio de renovación', 'Alrededor de USD 11 por mes',
-          'Es el valor una vez terminado el período promocional.'],
-         ['Dominio, primer año', 'Sin costo',
-          'Incluido en la mayoría de los planes de hosting.'],
-         ['Dominio, años siguientes', 'Se abona aparte',
-          'Varía según la terminación que elijas.']],
-        anchos=[28, 26, 46])
+        'Nosotros te acompañamos en la contratación y dejamos todo configurado.')
     d.importante(
-        'Leé bien esta parte antes de contratar. Los precios promocionales que se '
-        'publican siempre corresponden al plan más largo, pagado por adelantado, y la '
-        'renovación cuesta bastante más. No es una trampa de Hostinger, es cómo funciona '
-        'todo el rubro, pero conviene saberlo antes y no cuando llega el segundo cobro.')
-    d.parrafo(
-        'Son valores de referencia relevados en agosto de 2026 y pueden cambiar. El '
-        'costo real lo verificás en el momento de contratar.', 'chico')
+        'Leé bien antes de contratar. Los precios promocionales de hosting que se publican '
+        'suelen corresponder al plan más largo, pagado por adelantado, y la renovación '
+        'cuesta más. El dominio se renueva todos los años. No es una trampa de nadie, es '
+        'cómo funciona el rubro, pero conviene saberlo antes y no cuando llega el segundo '
+        'cobro.')
 
     d.salto()
 
@@ -246,8 +228,7 @@ def construir(Documento, C):
     d.vinetas([
         '50% para comenzar y 50% contra entrega, antes de publicar. En la práctica eso '
         'ya es pagarlo en dos pagos mensuales sin interés, sin recargo de ningún tipo.',
-        'El plan Sistema también se puede abonar en 3 pagos mensuales de USD 400.',
-        'Los precios están expresados en dólares estadounidenses.',
+        'El plan Sistema también se puede abonar en 3 pagos mensuales.',
         'El presupuesto tiene una validez de 15 días desde la fecha de envío.'])
     d.titulo3('Sobre las rondas de cambios')
     d.parrafo(
